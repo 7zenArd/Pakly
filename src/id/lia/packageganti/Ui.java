@@ -13,6 +13,8 @@ import android.graphics.drawable.RippleDrawable;
 import android.graphics.drawable.StateListDrawable;
 import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -38,8 +40,29 @@ final class Ui {
         b.setBackground(new RippleDrawable(ColorStateList.valueOf(primary?0x3320192e:0x33c6b8f7),states,null));
         return b;
     }
+    static LinearLayout pageHeader(Activity activity,String title,String subtitle,View action){
+        LinearLayout header=new LinearLayout(activity);header.setOrientation(LinearLayout.VERTICAL);header.setPadding(dp(activity,20),dp(activity,12),dp(activity,20),dp(activity,12));
+        LinearLayout back=new LinearLayout(activity);back.setGravity(Gravity.CENTER_VERTICAL);back.setPadding(0,0,dp(activity,12),0);back.setContentDescription("Kembali");back.setClickable(true);back.setFocusable(true);back.setOnClickListener(v->activity.finish());
+        back.setBackground(new RippleDrawable(ColorStateList.valueOf(0x33c6b8f7),null,shape(activity,Color.WHITE,0,10)));
+        ImageView arrow=new ImageView(activity);arrow.setImageResource(activity.getResources().getIdentifier("ic_arrow_back","drawable",activity.getPackageName()));arrow.setContentDescription(null);back.addView(arrow,new LinearLayout.LayoutParams(dp(activity,20),dp(activity,20)));
+        TextView backLabel=text(activity,"Kembali",15,GREEN,true);backLabel.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);LinearLayout.LayoutParams labelParams=new LinearLayout.LayoutParams(-2,-2);labelParams.leftMargin=dp(activity,6);back.addView(backLabel,labelParams);
+        header.addView(back,new LinearLayout.LayoutParams(-2,dp(activity,48)));
+        LinearLayout titleRow=new LinearLayout(activity);titleRow.setGravity(Gravity.CENTER_VERTICAL);titleRow.setMinimumHeight(dp(activity,48));add(header,titleRow,8);
+        TextView heading=text(activity,title,28,INK,true);titleRow.addView(heading,new LinearLayout.LayoutParams(0,-2,1));
+        if(action!=null){LinearLayout.LayoutParams actionParams=new LinearLayout.LayoutParams(dp(activity,86),dp(activity,48));actionParams.leftMargin=dp(activity,8);titleRow.addView(action,actionParams);}
+        add(header,text(activity,subtitle,14,MUTED,false),6);return header;
+    }
+    static TextView detail(LinearLayout parent,String label,String value,int top){
+        Context c=parent.getContext();LinearLayout group=new LinearLayout(c);group.setOrientation(LinearLayout.VERTICAL);add(parent,group,top);
+        group.addView(text(c,label,12,MUTED,false));TextView content=text(c,value,15,INK,true);content.setTextIsSelectable(true);add(group,content,4);return content;
+    }
+    static void divider(LinearLayout parent,int top){
+        View line=new View(parent.getContext());line.setBackgroundColor(LINE);LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,dp(parent.getContext(),1));p.topMargin=dp(parent.getContext(),top);parent.addView(line,p);
+    }
     /** Use window-provided safe areas so bars, cutouts, and the keyboard never cover content. */
     static void fitSystemWindows(Activity activity,View root){
+        if(root.getBackground()==null)root.setBackgroundColor(LIGHT);
+        if(root instanceof ViewGroup)((ViewGroup)root).setClipToPadding(true);
         if(Build.VERSION.SDK_INT<30)return; // Older Android handles decor fitting by default.
         activity.getWindow().setDecorFitsSystemWindows(false);
         root.setOnApplyWindowInsetsListener((view,windowInsets)->{

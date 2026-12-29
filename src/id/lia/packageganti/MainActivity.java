@@ -38,7 +38,7 @@ import java.util.zip.*;
 
 public final class MainActivity extends Activity {
     private static final int PICK=10,SAVE=11,PICK_INSTALLED=12;
-    private TextView fileInfo,sourceTitle,originalInfo,status,resultInfo,resultState;
+    private TextView fileInfo,sourceTitle,originalInfo,status,resultOriginal,resultTarget,resultSize,resultState;
     private LinearLayout resultCard;
     private ProgressBar progress;
     private ScrollView scroll;
@@ -83,7 +83,11 @@ public final class MainActivity extends Activity {
         progress=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);progress.setIndeterminate(true);progress.setIndeterminateTintList(ColorStateList.valueOf(Ui.GREEN));progress.setVisibility(View.GONE);LinearLayout.LayoutParams progressParams=new LinearLayout.LayoutParams(-1,dp(5));progressParams.topMargin=dp(12);body.addView(progress,progressParams);
         resultCard=new LinearLayout(this);resultCard.setOrientation(LinearLayout.VERTICAL);resultCard.setPadding(dp(16),dp(18),dp(16),dp(18));resultCard.setBackground(Ui.shape(this,Ui.PALE,Ui.LINE,16));resultCard.setVisibility(View.GONE);Ui.add(body,resultCard,20);
         TextView resultHeading=Ui.text(this,"APK siap",19,Ui.INK,true);resultCard.addView(resultHeading);
-        resultInfo=Ui.text(this,"",14,Ui.INK,false);resultInfo.setTextIsSelectable(true);Ui.add(resultCard,resultInfo,10);
+        resultOriginal=Ui.detail(resultCard,"Package asli","",16);
+        Ui.divider(resultCard,14);
+        resultTarget=Ui.detail(resultCard,"Package baru","",12);
+        Ui.divider(resultCard,14);
+        resultSize=Ui.detail(resultCard,"Ukuran APK","",12);
         resultState=Ui.text(this,"Simpan APK agar tidak hilang dari penyimpanan sementara.",13,Ui.MUTED,false);Ui.add(resultCard,resultState,10);
         LinearLayout actions=new LinearLayout(this);actions.setOrientation(LinearLayout.HORIZONTAL);Ui.add(resultCard,actions,17);
         save=Ui.button(this,"Simpan",true);actions.addView(save,new LinearLayout.LayoutParams(0,dp(52),1));save.setEnabled(false);
@@ -148,7 +152,7 @@ public final class MainActivity extends Activity {
             PackageInfo result=getPackageManager().getPackageArchiveInfo(output.getAbsolutePath(),0);
             if(result==null||!name.equals(result.packageName)){output.delete();throw new IOException("Package hasil tidak cocok atau APK tidak terbaca");}
             long size=output.length();long when=System.currentTimeMillis();
-            ui.post(()->{completedPackage=name;HistoryStore.add(this,appName,old,name,size,when);setBusy(false,"Pembuatan APK selesai.");resultInfo.setText("Package asal\n"+old+"\n\nPackage baru\n"+name+"\n\nUkuran  ·  "+android.text.format.Formatter.formatFileSize(this,size));resultState.setText("Simpan APK agar tidak hilang dari penyimpanan sementara.");resultCard.setVisibility(View.VISIBLE);save.setEnabled(true);install.setEnabled(true);scroll.post(()->scroll.smoothScrollTo(0,resultCard.getBottom()));});
+            ui.post(()->{completedPackage=name;HistoryStore.add(this,appName,old,name,size,when);setBusy(false,"Pembuatan APK selesai.");resultOriginal.setText(old);resultTarget.setText(name);resultSize.setText(android.text.format.Formatter.formatFileSize(this,size));resultState.setText("Simpan APK agar tidak hilang dari penyimpanan sementara.");resultCard.setVisibility(View.VISIBLE);save.setEnabled(true);install.setEnabled(true);scroll.post(()->scroll.smoothScrollTo(0,resultCard.getBottom()));});
         }catch(Exception|LinkageError e){output.delete();ui.post(()->setBusy(false,"Gagal membangun: "+safe(e)));}}).start();
     }
     private static String repack(File input,File unsigned,String target)throws Exception{

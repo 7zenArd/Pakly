@@ -34,13 +34,10 @@ public final class AppListActivity extends Activity {
     @Override public void onCreate(Bundle state){
         super.onCreate(state);getWindow().setStatusBarColor(Ui.FOREST);getWindow().setNavigationBarColor(Ui.LIGHT);
         LinearLayout root=new LinearLayout(this);root.setOrientation(LinearLayout.VERTICAL);root.setBackgroundColor(Ui.LIGHT);Ui.fitSystemWindows(this,root);setContentView(root);
-        LinearLayout header=new LinearLayout(this);header.setOrientation(LinearLayout.VERTICAL);header.setPadding(dp(22),dp(18),dp(22),dp(20));header.setBackgroundColor(Ui.FOREST);root.addView(header);
-        TextView back=Ui.text(this,"Kembali",14,0xffd7cafa,true);back.setMinHeight(dp(42));back.setGravity(Gravity.CENTER_VERTICAL);back.setOnClickListener(v->finish());header.addView(back);
-        TextView title=Ui.text(this,"Pilih aplikasi",26,Color.WHITE,true);Ui.add(header,title,2);
-        TextView sub=Ui.text(this,"Cari aplikasi yang sudah ada di HP.",14,0xffb5b1c1,false);Ui.add(header,sub,6);
+        LinearLayout header=Ui.pageHeader(this,"Pilih aplikasi","Cari aplikasi yang sudah ada di HP.",null);root.addView(header);
         search=new EditText(this);search.setSingleLine(true);search.setTextSize(15);search.setHint("Cari nama atau package");search.setHintTextColor(0xffaaa6b6);search.setTextColor(Ui.INK);search.setPadding(dp(16),0,dp(16),0);search.setBackground(Ui.shape(this,Ui.SURFACE,Ui.LINE,14));
         LinearLayout.LayoutParams searchParams=new LinearLayout.LayoutParams(-1,dp(52));searchParams.topMargin=dp(16);header.addView(search,searchParams);
-        LinearLayout bar=new LinearLayout(this);bar.setGravity(Gravity.CENTER_VERTICAL);bar.setPadding(dp(22),dp(12),dp(22),dp(8));root.addView(bar);
+        LinearLayout bar=new LinearLayout(this);bar.setGravity(Gravity.CENTER_VERTICAL);bar.setPadding(dp(20),dp(12),dp(20),dp(8));root.addView(bar);
         counter=Ui.text(this,"Memuat aplikasi...",13,Ui.MUTED,false);bar.addView(counter,new LinearLayout.LayoutParams(0,-2,1));
         showSystem=new Switch(this);showSystem.setText("Sertakan sistem");showSystem.setChecked(true);showSystem.setTextSize(13);showSystem.setTextColor(Ui.INK);showSystem.setPadding(dp(8),dp(4),0,dp(4));bar.addView(showSystem);
         list=new ListView(this);list.setDivider(null);list.setCacheColorHint(Color.TRANSPARENT);list.setPadding(dp(16),0,dp(16),dp(12));list.setClipToPadding(false);root.addView(list,new LinearLayout.LayoutParams(-1,0,1));
