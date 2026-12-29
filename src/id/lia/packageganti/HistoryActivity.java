@@ -33,9 +33,9 @@ public final class HistoryActivity extends Activity {
             LinearLayout empty=new LinearLayout(this);empty.setOrientation(LinearLayout.VERTICAL);empty.setGravity(Gravity.CENTER);empty.setPadding(dp(24),dp(90),dp(24),dp(24));list.addView(empty,new LinearLayout.LayoutParams(-1,-2));
             ImageView icon=new ImageView(this);icon.setImageResource(getResources().getIdentifier("empty_app","drawable",getPackageName()));icon.setContentDescription(null);empty.addView(icon,new LinearLayout.LayoutParams(dp(80),dp(80)));
             TextView title=Ui.text(this,"Belum ada riwayat",19,Ui.INK,true);title.setGravity(Gravity.CENTER);Ui.add(empty,title,16);
-            TextView detail=Ui.text(this,"APK yang berhasil dibuat akan muncul di sini.",14,Ui.MUTED,false);detail.setGravity(Gravity.CENTER);Ui.add(empty,detail,9);return;
+            TextView detail=Ui.text(this,"Catatan pembuatan APK akan muncul di sini.",14,Ui.MUTED,false);detail.setGravity(Gravity.CENTER);Ui.add(empty,detail,9);return;
         }
-        TextView hint=Ui.text(this,"Riwayat hanya menyimpan catatan. Simpan APK setelah dibuat agar filenya tetap tersedia.",13,Ui.MUTED,false);Ui.add(list,hint,0);
+        TextView hint=Ui.text(this,"Riwayat hanya menyimpan catatan, bukan file APK. Simpan APK setelah dibuat.",13,Ui.MUTED,false);Ui.add(list,hint,0);
         DateFormat df=DateFormat.getDateTimeInstance(DateFormat.MEDIUM,DateFormat.SHORT);
         for(int i=0;i<entries.length();i++){
             JSONObject entry=entries.optJSONObject(i);if(entry==null)continue;

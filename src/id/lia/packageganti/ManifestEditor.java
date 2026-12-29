@@ -15,16 +15,16 @@ final class ManifestEditor {
     private static void put32(byte[] b, int p, int v) { b[p]=(byte)v; b[p+1]=(byte)(v>>>8); b[p+2]=(byte)(v>>>16); b[p+3]=(byte)(v>>>24); }
     private static int[] len8(byte[] b,int p) { int x=b[p]&255; return x<128?new int[]{x,p+1}:new int[]{((x&127)<<8)|(b[p+1]&255),p+2}; }
     private static int[] len16(byte[] b,int p) { int x=u16(b,p); return x<32768?new int[]{x,p+2}:new int[]{((x&32767)<<16)|u16(b,p+2),p+4}; }
-    private static void len8(ByteArrayOutputStream o,int n) { if(n>32767) throw new IllegalArgumentException("String manifest terlalu panjang"); if(n>=128)o.write((n>>8)|128); o.write(n&255); }
+    private static void len8(ByteArrayOutputStream o,int n) { if(n>32767) throw new IllegalArgumentException("Struktur APK tidak didukung."); if(n>=128)o.write((n>>8)|128); o.write(n&255); }
     private static void len16(ByteArrayOutputStream o,int n) { if(n>=32768){int hi=(n>>16)|32768;o.write(hi&255);o.write(hi>>8);}o.write(n&255);o.write((n>>8)&255); }
 
     static final class Result { final byte[] bytes; final String oldPackage; Result(byte[] b,String p){bytes=b;oldPackage=p;} }
     static Result rename(byte[] xml,String target) throws Exception {
-        if(xml.length<16 || u16(xml,0)!=XML || i32(xml,4)!=xml.length) throw new IllegalArgumentException("Manifest APK tidak valid");
+        if(xml.length<16 || u16(xml,0)!=XML || i32(xml,4)!=xml.length) throw new IllegalArgumentException("Struktur APK tidak didukung.");
         int sp=8;
-        if(u16(xml,sp)!=STRING_POOL) throw new IllegalArgumentException("String pool manifest tidak ditemukan");
+        if(u16(xml,sp)!=STRING_POOL) throw new IllegalArgumentException("Struktur APK tidak didukung.");
         int poolSize=i32(xml,sp+4), header=u16(xml,sp+2), count=i32(xml,sp+8), styles=i32(xml,sp+12), flags=i32(xml,sp+16), strStart=i32(xml,sp+20), styleStart=i32(xml,sp+24);
-        if(count<0 || count>200000 || styles<0 || sp+poolSize>xml.length || header<28) throw new IllegalArgumentException("String pool tidak didukung");
+        if(count<0 || count>200000 || styles<0 || sp+poolSize>xml.length || header<28) throw new IllegalArgumentException("Struktur APK tidak didukung.");
         boolean utf8=(flags&0x100)!=0;
         ArrayList<String> strings=new ArrayList<>();
         for(int i=0;i<count;i++){
@@ -36,23 +36,23 @@ final class ManifestEditor {
         String old=null;
         for(int pos=0;pos+8<=rest.length;){
             int size=i32(rest,pos+4),type=u16(rest,pos);
-            if(size<8 || pos+size>rest.length)throw new IllegalArgumentException("Struktur manifest rusak");
+            if(size<8 || pos+size>rest.length)throw new IllegalArgumentException("Struktur APK tidak didukung.");
             if(type==START_TAG && "manifest".equals(str(strings,i32(rest,pos+20)))){
                 int start=pos+16+u16(rest,pos+24),n=u16(rest,pos+28);
-                for(int i=0;i<n;i++){int a=start+i*20; String name=str(strings,i32(rest,a+4)); if("split".equals(name))throw new IllegalArgumentException("APK split belum didukung"); if("sharedUserId".equals(name))throw new IllegalArgumentException("APK dengan sharedUserId belum didukung"); if("isSplitRequired".equals(name) && (rest[a+15]&255)==18 && i32(rest,a+16)!=0)throw new IllegalArgumentException("APK memerlukan split; belum didukung"); if("package".equals(name))old=value(strings,rest,a);}
+                for(int i=0;i<n;i++){int a=start+i*20; String name=str(strings,i32(rest,a+4)); if("split".equals(name))throw new IllegalArgumentException("APK terpisah (split APK) belum didukung."); if("sharedUserId".equals(name))throw new IllegalArgumentException("APK dengan sharedUserId belum didukung."); if("isSplitRequired".equals(name) && (rest[a+15]&255)==18 && i32(rest,a+16)!=0)throw new IllegalArgumentException("APK ini memerlukan APK terpisah yang belum didukung."); if("package".equals(name))old=value(strings,rest,a);}
                 break;
             }
             pos+=size;
         }
-        if(old==null || old.isEmpty()) throw new IllegalArgumentException("Package asal tidak ditemukan");
-        if(old.equals(target)) throw new IllegalArgumentException("Package baru sama dengan package asal");
+        if(old==null || old.isEmpty()) throw new IllegalArgumentException("Package asli tidak ditemukan.");
+        if(old.equals(target)) throw new IllegalArgumentException("Package tujuan harus berbeda dari package asli.");
         Set<String> components=new HashSet<>(Arrays.asList("application","activity","activity-alias","service","receiver","provider","instrumentation"));
         Set<String> classAttrs=new HashSet<>(Arrays.asList("name","targetActivity","parentActivityName","backupAgent","manageSpaceActivity","appComponentFactory","zygotePreloadName"));
         for(int pos=0;pos+8<=rest.length;){
             int size=i32(rest,pos+4),type=u16(rest,pos);
             if(type==START_TAG){
                 String tag=str(strings,i32(rest,pos+20)); int start=pos+16+u16(rest,pos+24),n=u16(rest,pos+28);
-                if(start<pos || start+n*20>pos+size)throw new IllegalArgumentException("Atribut manifest rusak");
+                if(start<pos || start+n*20>pos+size)throw new IllegalArgumentException("Struktur APK tidak didukung.");
                 for(int i=0;i<n;i++){
                     int a=start+i*20;String attr=str(strings,i32(rest,a+4));String val=value(strings,rest,a); if(val==null)continue;
                     String replacement=null;

@@ -61,40 +61,40 @@ public final class MainActivity extends Activity {
         ImageView brand=new ImageView(this);brand.setImageResource(getResources().getIdentifier("icon_foreground","drawable",getPackageName()));brand.setBackground(Ui.shape(this,Ui.PALE,0,14));brand.setContentDescription(null);top.addView(brand,new LinearLayout.LayoutParams(dp(48),dp(48)));
         TextView title=Ui.text(this,"Pakly",29,Ui.WHITE,true);LinearLayout.LayoutParams titleParams=new LinearLayout.LayoutParams(0,-2,1);titleParams.leftMargin=dp(12);top.addView(title,titleParams);
         Button history=Ui.button(this,"Riwayat",false);history.setTextSize(13);history.setMinHeight(dp(42));top.addView(history,new LinearLayout.LayoutParams(dp(104),dp(42)));history.setOnClickListener(v->startActivity(new Intent(this,HistoryActivity.class)));
-        TextView sub=Ui.text(this,"Buat versi baru aplikasi langsung di perangkatmu.",15,0xffb5b1c1,false);Ui.add(header,sub,14);
+        TextView sub=Ui.text(this,"Ubah package aplikasi di perangkat ini.",15,0xffb5b1c1,false);Ui.add(header,sub,14);
         LinearLayout body=new LinearLayout(this);body.setOrientation(LinearLayout.VERTICAL);body.setPadding(dp(20),dp(24),dp(20),dp(30));root.addView(body);
         body.addView(Ui.text(this,"Sumber aplikasi",18,Ui.INK,true));
         Ui.add(body,Ui.text(this,"Pilih aplikasi terpasang atau file APK.",14,Ui.MUTED,false),5);
         LinearLayout selected=new LinearLayout(this);selected.setGravity(Gravity.CENTER_VERTICAL);selected.setPadding(dp(16),dp(17),dp(16),dp(17));selected.setBackground(Ui.shape(this,Ui.PALE,0,14));Ui.add(body,selected,14);
         sourceIcon=new ImageView(this);sourceIcon.setImageResource(getResources().getIdentifier("empty_app","drawable",getPackageName()));sourceIcon.setContentDescription(null);selected.addView(sourceIcon,new LinearLayout.LayoutParams(dp(42),dp(42)));
         LinearLayout details=new LinearLayout(this);details.setOrientation(LinearLayout.VERTICAL);LinearLayout.LayoutParams detailParams=new LinearLayout.LayoutParams(0,-2,1);detailParams.leftMargin=dp(12);selected.addView(details,detailParams);
-        sourceTitle=Ui.text(this,"Belum ada aplikasi",15,Ui.INK,true);sourceTitle.setMaxLines(1);sourceTitle.setEllipsize(android.text.TextUtils.TruncateAt.END);details.addView(sourceTitle);
-        fileInfo=Ui.text(this,"Pilih sumber untuk memulai",12,Ui.MUTED,false);fileInfo.setMaxLines(2);Ui.add(details,fileInfo,4);
+        sourceTitle=Ui.text(this,"Belum ada sumber",15,Ui.INK,true);sourceTitle.setMaxLines(1);sourceTitle.setEllipsize(android.text.TextUtils.TruncateAt.END);details.addView(sourceTitle);
+        fileInfo=Ui.text(this,"Pilih sumber APK di bawah.",12,Ui.MUTED,false);fileInfo.setMaxLines(2);Ui.add(details,fileInfo,4);
         LinearLayout choices=new LinearLayout(this);choices.setOrientation(LinearLayout.HORIZONTAL);Ui.add(body,choices,12);
         pickInstalled=Ui.button(this,"Aplikasi terpasang",true);pickInstalled.setTextSize(13);choices.addView(pickInstalled,new LinearLayout.LayoutParams(0,dp(52),1));
         pick=Ui.button(this,"File APK",false);LinearLayout.LayoutParams cp=new LinearLayout.LayoutParams(0,dp(52),1);cp.leftMargin=dp(9);choices.addView(pick,cp);
         Ui.add(body,Ui.text(this,"Package asli",16,Ui.INK,true),20);
         originalInfo=Ui.text(this,"Belum dipilih",14,Ui.MUTED,false);originalInfo.setPadding(dp(15),dp(14),dp(15),dp(14));originalInfo.setMinHeight(dp(50));originalInfo.setGravity(Gravity.CENTER_VERTICAL);originalInfo.setBackground(Ui.shape(this,Ui.SURFACE,Ui.LINE,12));originalInfo.setTextIsSelectable(true);Ui.add(body,originalInfo,8);
         Ui.add(body,Ui.text(this,"Package tujuan",18,Ui.INK,true),22);
-        Ui.add(body,Ui.text(this,"Masukkan ID baru untuk hasil APK.",14,Ui.MUTED,false),5);
+        Ui.add(body,Ui.text(this,"Masukkan package yang berbeda dari package asli.",14,Ui.MUTED,false),5);
         packageInput=new EditText(this);packageInput.setSingleLine(true);packageInput.setTextSize(15);packageInput.setTextColor(Ui.INK);packageInput.setHintTextColor(0xffa8a4b4);packageInput.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_URI);packageInput.setHint("contoh: id.nama.aplikasi");packageInput.setPadding(dp(15),0,dp(15),0);packageInput.setBackground(Ui.shape(this,Ui.SURFACE,Ui.LINE,12));LinearLayout.LayoutParams inputParams=new LinearLayout.LayoutParams(-1,dp(54));inputParams.topMargin=dp(12);body.addView(packageInput,inputParams);
-        build=Ui.button(this,"Bangun APK",true);Ui.add(body,build,20);build.setEnabled(false);
-        status=Ui.text(this,"Pilih aplikasi untuk mulai.",14,Ui.MUTED,false);Ui.add(body,status,14);
+        build=Ui.button(this,"Buat APK",true);Ui.add(body,build,20);build.setEnabled(false);
+        status=Ui.text(this,"Menunggu sumber APK.",14,Ui.MUTED,false);Ui.add(body,status,14);
         progress=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);progress.setIndeterminate(true);progress.setIndeterminateTintList(ColorStateList.valueOf(Ui.GREEN));progress.setVisibility(View.GONE);LinearLayout.LayoutParams progressParams=new LinearLayout.LayoutParams(-1,dp(5));progressParams.topMargin=dp(12);body.addView(progress,progressParams);
         resultCard=new LinearLayout(this);resultCard.setOrientation(LinearLayout.VERTICAL);resultCard.setPadding(dp(16),dp(18),dp(16),dp(18));resultCard.setBackground(Ui.shape(this,Ui.PALE,Ui.LINE,16));resultCard.setVisibility(View.GONE);Ui.add(body,resultCard,20);
-        TextView resultHeading=Ui.text(this,"APK siap",19,Ui.INK,true);resultCard.addView(resultHeading);
+        TextView resultHeading=Ui.text(this,"APK berhasil dibuat",19,Ui.INK,true);resultCard.addView(resultHeading);
         resultOriginal=Ui.detail(resultCard,"Package asli","",16);
         Ui.divider(resultCard,14);
         resultTarget=Ui.detail(resultCard,"Package baru","",12);
         Ui.divider(resultCard,14);
         resultSize=Ui.detail(resultCard,"Ukuran APK","",12);
-        resultState=Ui.text(this,"Simpan APK agar tidak hilang dari penyimpanan sementara.",13,Ui.MUTED,false);Ui.add(resultCard,resultState,10);
+        resultState=Ui.text(this,"APK disimpan sementara. Simpan agar tetap tersedia.",13,Ui.MUTED,false);Ui.add(resultCard,resultState,10);
         LinearLayout actions=new LinearLayout(this);actions.setOrientation(LinearLayout.HORIZONTAL);Ui.add(resultCard,actions,17);
         save=Ui.button(this,"Simpan",true);actions.addView(save,new LinearLayout.LayoutParams(0,dp(52),1));save.setEnabled(false);
         install=Ui.button(this,"Instal",false);LinearLayout.LayoutParams ip=new LinearLayout.LayoutParams(0,dp(52),1);ip.leftMargin=dp(9);actions.addView(install,ip);install.setEnabled(false);
-        TextView note=Ui.text(this,"Hasil memakai tanda tangan baru dan menjadi aplikasi terpisah. Sebagian aplikasi mungkin tidak berjalan setelah diubah.",13,Ui.MUTED,false);Ui.add(body,note,22);
-        TextView keyNote=Ui.text(this,"Kunci hasil tersimpan di HP ini. Jika Pakly dihapus, hasil lama mungkin tidak bisa diperbarui.",13,Ui.MUTED,false);Ui.add(body,keyNote,10);
-        packageInput.addTextChangedListener(new TextWatcher(){public void beforeTextChanged(CharSequence s,int start,int count,int after){} public void onTextChanged(CharSequence s,int start,int before,int count){if(completedPackage!=null&&!completedPackage.contentEquals(s)){completedPackage=null;save.setEnabled(false);install.setEnabled(false);resultCard.setVisibility(View.GONE);status.setText("Package diubah. Bangun ulang APK sebelum menyimpan atau memasang.");}} public void afterTextChanged(Editable e){}});
+        TextView note=Ui.text(this,"APK hasil ditandatangani oleh Pakly. Jika dipasang, aplikasi menjadi terpisah dari aplikasi asli dan mungkin tidak berjalan.",13,Ui.MUTED,false);Ui.add(body,note,22);
+        TextView keyNote=Ui.text(this,"Kunci penandatangan dibuat dan disimpan di perangkat ini. Jika Pakly dihapus atau perangkat direset, APK hasil sebelumnya mungkin tidak dapat diperbarui.",13,Ui.MUTED,false);Ui.add(body,keyNote,10);
+        packageInput.addTextChangedListener(new TextWatcher(){public void beforeTextChanged(CharSequence s,int start,int count,int after){} public void onTextChanged(CharSequence s,int start,int before,int count){if(completedPackage!=null&&!completedPackage.contentEquals(s)){completedPackage=null;save.setEnabled(false);install.setEnabled(false);resultCard.setVisibility(View.GONE);status.setVisibility(View.VISIBLE);status.setText("Package tujuan berubah. Buat ulang APK untuk menyimpan atau memasangnya.");}} public void afterTextChanged(Editable e){}});
         pickInstalled.setOnClickListener(v->startActivityForResult(new Intent(this,AppListActivity.class),PICK_INSTALLED));
         pick.setOnClickListener(v->{Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);i.addCategory(Intent.CATEGORY_OPENABLE);i.setType("*/*");startActivityForResult(i,PICK);});
         build.setOnClickListener(v->startBuild());
@@ -108,32 +108,32 @@ public final class MainActivity extends Activity {
         Uri uri=intent.getData();if(uri==null)return;
         if(request==PICK){loadSource(uri,null,null);}
         else if(request==SAVE){
-            setBusy(true,"Menyimpan APK hasil...");save.setEnabled(false);install.setEnabled(false);
-            new Thread(()->{try(InputStream in=new FileInputStream(output);OutputStream out=getContentResolver().openOutputStream(uri,"w")){if(out==null)throw new IOException("Tidak dapat menulis file");copy(in,out);ui.post(()->{setBusy(false,"APK hasil sudah disimpan.");resultState.setText("Tersimpan di lokasi yang dipilih. Kamu bisa menyimpan salinan lagi.");save.setEnabled(true);install.setEnabled(true);});}catch(Exception e){ui.post(()->{setBusy(false,"Gagal menyimpan: "+safe(e));save.setEnabled(true);install.setEnabled(true);});}}).start();
+            setBusy(true,"Menyimpan APK...");save.setEnabled(false);install.setEnabled(false);
+            new Thread(()->{try(InputStream in=new FileInputStream(output);OutputStream out=getContentResolver().openOutputStream(uri,"w")){if(out==null)throw new IOException("Lokasi penyimpanan tidak dapat diakses.");copy(in,out);ui.post(()->{setBusy(false,"APK berhasil disimpan.");resultState.setText("APK telah disimpan di lokasi yang dipilih.");save.setEnabled(true);install.setEnabled(true);});}catch(Exception e){ui.post(()->{setBusy(false,"Tidak dapat menyimpan APK. "+safe(e,"Coba lagi atau pilih lokasi lain."));save.setEnabled(true);install.setEnabled(true);});}}).start();
         }
     }
     private void loadSource(Uri uri,String path,String selectedLabel){
-        originalPackage=null;completedPackage=null;resultCard.setVisibility(View.GONE);originalInfo.setText("Belum dipilih");fileInfo.setText("Membaca aplikasi...");save.setEnabled(false);install.setEnabled(false);setBusy(true,"Membaca aplikasi...");
+        originalPackage=null;completedPackage=null;resultCard.setVisibility(View.GONE);originalInfo.setText("Belum dipilih");fileInfo.setText("Membaca APK...");save.setEnabled(false);install.setEnabled(false);setBusy(true,"Membaca APK...");
         new Thread(()->{try{
-            try(InputStream in=path!=null?new FileInputStream(path):getContentResolver().openInputStream(uri);OutputStream out=new FileOutputStream(source)){if(in==null)throw new IOException("File tidak bisa dibaca");copy(in,out);}
+            try(InputStream in=path!=null?new FileInputStream(path):getContentResolver().openInputStream(uri);OutputStream out=new FileOutputStream(source)){if(in==null)throw new IOException("File tidak dapat dibaca.");copy(in,out);}
             PackageInfo info=getPackageManager().getPackageArchiveInfo(source.getAbsolutePath(),0);
-            if(info==null||info.packageName==null)throw new IOException("File bukan APK yang dapat dibaca Android");
+            if(info==null||info.packageName==null)throw new IOException("File bukan APK yang dapat dibaca.");
             String pkg=info.packageName;String label=selectedLabel;Drawable icon=getPackageManager().getDefaultActivityIcon();
             if(info.applicationInfo!=null){info.applicationInfo.sourceDir=source.getAbsolutePath();info.applicationInfo.publicSourceDir=source.getAbsolutePath();try{if(label==null)label=String.valueOf(info.applicationInfo.loadLabel(getPackageManager()));icon=info.applicationInfo.loadIcon(getPackageManager());}catch(Exception ignored){}}
             final String display=label==null?"APK dipilih":label;final Drawable appIcon=icon;output.delete();
-            ui.post(()->{originalPackage=pkg;sourceTitle.setText(display);fileInfo.setText(android.text.format.Formatter.formatFileSize(this,source.length())+"  ·  APK siap diproses");originalInfo.setText(pkg);sourceIcon.setImageDrawable(appIcon);packageInput.setText(pkg+".baru");setBusy(false,"Siap dibangun. Periksa package tujuan.");});
-        }catch(Exception e){source.delete();ui.post(()->{sourceTitle.setText("Belum ada aplikasi");fileInfo.setText("Pilih sumber untuk memulai");sourceIcon.setImageResource(getResources().getIdentifier("empty_app","drawable",getPackageName()));setBusy(false,"Gagal membaca aplikasi: "+safe(e));});}}).start();
+            ui.post(()->{originalPackage=pkg;sourceTitle.setText(display);fileInfo.setText(android.text.format.Formatter.formatFileSize(this,source.length())+"  ·  APK siap diproses");originalInfo.setText(pkg);sourceIcon.setImageDrawable(appIcon);packageInput.setText(pkg+".baru");setBusy(false,"APK siap. Periksa package tujuan.");});
+        }catch(Exception e){source.delete();ui.post(()->{sourceTitle.setText("Belum ada sumber");fileInfo.setText("Pilih sumber APK di bawah.");sourceIcon.setImageResource(getResources().getIdentifier("empty_app","drawable",getPackageName()));setBusy(false,"Tidak dapat membaca APK. "+safe(e,"Pastikan file dapat diakses, lalu coba lagi."));});}}).start();
     }
     private void startBuild(){
         String name=packageInput.getText().toString().trim();
-        if(!name.matches("[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z][A-Za-z0-9_]*)+")){packageInput.setError("Gunakan format seperti id.nama.aplikasi");return;}
-        if(source==null||!source.isFile()||originalPackage==null){status.setText("Pilih APK dahulu.");return;}
-        if(name.equals(originalPackage)){packageInput.setError("Package baru harus berbeda");return;}
+        if(!name.matches("[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z][A-Za-z0-9_]*)+")){packageInput.setError("Gunakan format seperti id.nama.aplikasi.");return;}
+        if(source==null||!source.isFile()||originalPackage==null){status.setText("Pilih aplikasi atau file APK terlebih dahulu.");return;}
+        if(name.equals(originalPackage)){packageInput.setError("Package tujuan harus berbeda dari package asli.");return;}
         completedPackage=null;resultCard.setVisibility(View.GONE);setBusy(true,"Menyiapkan APK...");save.setEnabled(false);install.setEnabled(false);
         final String appName=sourceTitle.getText().toString();
         new Thread(()->{try{
             File unsigned=new File(getCacheDir(),"unsigned.apk");output.delete();
-            stage("Menyusun ulang isi APK...");
+            stage("Menyusun APK...");
             String old=repack(source,unsigned,name);
             stage("Menyiapkan tanda tangan...");
             KeyStore ks=KeyStore.getInstance("AndroidKeyStore");ks.load(null);
@@ -150,15 +150,15 @@ public final class MainActivity extends Activity {
             stage("Memeriksa APK hasil...");
             checkNativeAlignment(output);
             PackageInfo result=getPackageManager().getPackageArchiveInfo(output.getAbsolutePath(),0);
-            if(result==null||!name.equals(result.packageName)){output.delete();throw new IOException("Package hasil tidak cocok atau APK tidak terbaca");}
+            if(result==null||!name.equals(result.packageName)){output.delete();throw new IOException("Package hasil tidak sesuai atau APK tidak dapat dibaca.");}
             long size=output.length();long when=System.currentTimeMillis();
-            ui.post(()->{completedPackage=name;HistoryStore.add(this,appName,old,name,size,when);setBusy(false,"Pembuatan APK selesai.");resultOriginal.setText(old);resultTarget.setText(name);resultSize.setText(android.text.format.Formatter.formatFileSize(this,size));resultState.setText("Simpan APK agar tidak hilang dari penyimpanan sementara.");resultCard.setVisibility(View.VISIBLE);save.setEnabled(true);install.setEnabled(true);scroll.post(()->scroll.smoothScrollTo(0,resultCard.getBottom()));});
-        }catch(Exception|LinkageError e){output.delete();ui.post(()->setBusy(false,"Gagal membangun: "+safe(e)));}}).start();
+            ui.post(()->{completedPackage=name;HistoryStore.add(this,appName,old,name,size,when);setBusy(false,"APK berhasil dibuat.");status.setVisibility(View.GONE);resultOriginal.setText(old);resultTarget.setText(name);resultSize.setText(android.text.format.Formatter.formatFileSize(this,size));resultState.setText("APK disimpan sementara. Simpan agar tetap tersedia.");resultCard.setVisibility(View.VISIBLE);save.setEnabled(true);install.setEnabled(true);scroll.post(()->scroll.smoothScrollTo(0,resultCard.getBottom()));});
+        }catch(Exception|LinkageError e){output.delete();ui.post(()->setBusy(false,"Tidak dapat membuat APK. "+safe(e,"Coba lagi atau pilih APK lain.")));}}).start();
     }
     private static String repack(File input,File unsigned,String target)throws Exception{
         try(ZipFile zip=new ZipFile(input)){
-            if(zip.getEntry("AndroidManifest.xml")==null)throw new IOException("Manifest tidak ditemukan");
-            if(zip.getEntry("toc.pb")!=null||zip.getEntry("BundleConfig.pb")!=null)throw new IOException("Paket split/bundle belum didukung");
+            if(zip.getEntry("AndroidManifest.xml")==null)throw new IOException("Manifest APK tidak ditemukan.");
+            if(zip.getEntry("toc.pb")!=null||zip.getEntry("BundleConfig.pb")!=null)throw new IOException("Paket split APK atau bundle belum didukung.");
             byte[] manifest;
             try(InputStream in=zip.getInputStream(zip.getEntry("AndroidManifest.xml"))){ByteArrayOutputStream b=new ByteArrayOutputStream();copy(in,b);manifest=b.toByteArray();}
             ManifestEditor.Result edited=ManifestEditor.rename(manifest,target);
@@ -167,7 +167,7 @@ public final class MainActivity extends Activity {
                 java.util.Enumeration<? extends ZipEntry> entries=zip.entries();
                 while(entries.hasMoreElements()){
                     ZipEntry e=entries.nextElement();String name=e.getName();String upper=name.toUpperCase(Locale.ROOT);
-                    if(!names.add(name))throw new IOException("APK berisi entri duplikat");
+                    if(!names.add(name))throw new IOException("APK berisi file duplikat.");
                     if(upper.startsWith("META-INF/")&&(upper.endsWith(".RSA")||upper.endsWith(".DSA")||upper.endsWith(".EC")||upper.endsWith(".SF")||upper.equals("META-INF/MANIFEST.MF")))continue;
                     ZipEntry n=new ZipEntry(name);n.setTime(315532800000L);
                     boolean manifestEntry=name.equals("AndroidManifest.xml");
@@ -185,45 +185,56 @@ public final class MainActivity extends Activity {
         }
     }
     private void installResult(){
-        if(!output.isFile()){status.setText("Bangun APK terlebih dahulu.");return;}
+        if(!output.isFile()){status.setText("Buat APK terlebih dahulu.");return;}
         if(!getPackageManager().canRequestPackageInstalls()){
-            new AlertDialog.Builder(this).setMessage("Izinkan aplikasi ini memasang APK di pengaturan Android, lalu kembali dan tekan Instal lagi.").setNegativeButton("Batal",null).setPositiveButton("Buka pengaturan",(d,w)->startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,Uri.parse("package:"+getPackageName())))).show();return;
+            new AlertDialog.Builder(this).setMessage("Izinkan Pakly memasang aplikasi di pengaturan Android. Setelah itu, kembali dan pilih Instal.").setNegativeButton("Batal",null).setPositiveButton("Buka pengaturan",(d,w)->startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,Uri.parse("package:"+getPackageName())))).show();return;
         }
-        Intent i=new Intent(Intent.ACTION_VIEW);i.setDataAndType(Uri.parse("content://id.lia.packageganti.apk/output.apk"),"application/vnd.android.package-archive");i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);try{startActivity(i);}catch(Exception e){status.setText("Tidak dapat membuka pemasang: "+safe(e));}
+        Intent i=new Intent(Intent.ACTION_VIEW);i.setDataAndType(Uri.parse("content://id.lia.packageganti.apk/output.apk"),"application/vnd.android.package-archive");i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);try{startActivity(i);}catch(Exception e){status.setText("Tidak dapat membuka pemasang Android. "+safe(e,"Coba lagi atau gunakan APK yang telah disimpan."));}
     }
     private static long le(byte[] b,int p,int n){long v=0;for(int i=0;i<n;i++)v|=((long)b[p+i]&255)<<(8*i);return v;}
     private static void checkNativeAlignment(File apk)throws IOException{
         try(RandomAccessFile f=new RandomAccessFile(apk,"r")){
             long len=f.length();int tailSize=(int)Math.min(len,65557);byte[] tail=new byte[tailSize];f.seek(len-tailSize);f.readFully(tail);
             int end=-1;for(int i=tail.length-22;i>=0;i--)if(le(tail,i,4)==0x06054b50L&&i+22+(int)le(tail,i+20,2)==tail.length){end=i;break;}
-            if(end<0)throw new IOException("Struktur APK hasil tidak lengkap");
+            if(end<0)throw new IOException("Struktur APK hasil tidak lengkap.");
             int entries=(int)le(tail,end+10,2);long central=le(tail,end+16,4);
-            if(entries==65535||central==0xffffffffL)throw new IOException("APK ZIP64 belum didukung");
+            if(entries==65535||central==0xffffffffL)throw new IOException("APK dengan format ZIP64 belum didukung.");
             for(int i=0;i<entries;i++){
-                f.seek(central);byte[] h=new byte[46];f.readFully(h);if(le(h,0,4)!=0x02014b50L)throw new IOException("Daftar file APK rusak");
+                f.seek(central);byte[] h=new byte[46];f.readFully(h);if(le(h,0,4)!=0x02014b50L)throw new IOException("Struktur APK hasil tidak valid.");
                 int method=(int)le(h,10,2),nameLen=(int)le(h,28,2),extraLen=(int)le(h,30,2),commentLen=(int)le(h,32,2);long local=le(h,42,4);
                 byte[] name=new byte[nameLen];f.readFully(name);String n=new String(name,"UTF-8");central+=46L+nameLen+extraLen+commentLen;
                 if(method==0&&n.startsWith("lib/")&&n.endsWith(".so")){
-                    f.seek(local);byte[] lh=new byte[30];f.readFully(lh);if(le(lh,0,4)!=0x04034b50L)throw new IOException("Header library rusak");
+                    f.seek(local);byte[] lh=new byte[30];f.readFully(lh);if(le(lh,0,4)!=0x04034b50L)throw new IOException("Struktur library native tidak valid.");
                     long offset=local+30+le(lh,26,2)+le(lh,28,2);
-                    if((offset%16384)!=0)throw new IOException("Library native tidak teralign 16 KB; APK tidak disimpan");
+                    if((offset%16384)!=0)throw new IOException("Susunan library native tidak didukung. APK hasil tidak disimpan.");
                 }
             }
         }
     }
     private void stage(String message){ui.post(()->status.setText(message));}
-    private void setBusy(boolean busy,String message){pick.setEnabled(!busy);pickInstalled.setEnabled(!busy);build.setEnabled(!busy&&originalPackage!=null);packageInput.setEnabled(!busy);status.setText(message);progress.setVisibility(busy?View.VISIBLE:View.GONE);}
+    private void setBusy(boolean busy,String message){pick.setEnabled(!busy);pickInstalled.setEnabled(!busy);build.setEnabled(!busy&&originalPackage!=null);packageInput.setEnabled(!busy);status.setVisibility(View.VISIBLE);status.setText(message);progress.setVisibility(busy?View.VISIBLE:View.GONE);}
     private void showIntro(FrameLayout screen){
         if(!ValueAnimator.areAnimatorsEnabled())return;
         LinearLayout intro=new LinearLayout(this);intro.setOrientation(LinearLayout.VERTICAL);intro.setGravity(Gravity.CENTER);intro.setBackgroundColor(Ui.LIGHT);intro.setClickable(true);screen.addView(intro,new FrameLayout.LayoutParams(-1,-1));
         ImageView mark=new ImageView(this);mark.setImageResource(getResources().getIdentifier("icon_foreground","drawable",getPackageName()));intro.addView(mark,new LinearLayout.LayoutParams(dp(136),dp(136)));
         TextView name=Ui.text(this,"Pakly",32,Ui.INK,true);name.setGravity(Gravity.CENTER);Ui.add(intro,name,4);
-        TextView line=Ui.text(this,"Ruang baru untuk aplikasimu",14,Ui.MUTED,false);line.setGravity(Gravity.CENTER);Ui.add(intro,line,8);
+        TextView line=Ui.text(this,"Ubah ID package APK",14,Ui.MUTED,false);line.setGravity(Gravity.CENTER);Ui.add(intro,line,8);
         mark.setAlpha(0f);mark.setScaleX(.82f);mark.setScaleY(.82f);mark.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(480).setInterpolator(new android.view.animation.DecelerateInterpolator()).start();
         name.setAlpha(0f);name.setTranslationY(dp(8));name.animate().alpha(1f).translationY(0).setStartDelay(100).setDuration(420).start();line.setAlpha(0f);line.animate().alpha(1f).setStartDelay(200).setDuration(400).start();
         intro.animate().alpha(0f).setStartDelay(900).setDuration(240).withEndAction(()->screen.removeView(intro)).start();
     }
-    private static String safe(Throwable e){String m=e.getMessage();return m==null?e.getClass().getSimpleName():m;}
+    private static String safe(Throwable e,String fallback){
+        String m=e.getMessage();if(m==null)return fallback;
+        switch(m){
+            case "Lokasi penyimpanan tidak dapat diakses.": case "File tidak dapat dibaca.": case "File bukan APK yang dapat dibaca.":
+            case "Manifest APK tidak ditemukan.": case "Paket split APK atau bundle belum didukung.": case "APK berisi file duplikat.":
+            case "Package hasil tidak sesuai atau APK tidak dapat dibaca.": case "Struktur APK hasil tidak lengkap.": case "APK dengan format ZIP64 belum didukung.":
+            case "Struktur APK hasil tidak valid.": case "Struktur library native tidak valid.": case "Susunan library native tidak didukung. APK hasil tidak disimpan.":
+            case "Struktur APK tidak didukung.": case "APK terpisah (split APK) belum didukung.": case "APK dengan sharedUserId belum didukung.":
+            case "APK ini memerlukan APK terpisah yang belum didukung.": case "Package asli tidak ditemukan.": case "Package tujuan harus berbeda dari package asli.": return m;
+            default: return fallback;
+        }
+    }
     private static void copy(InputStream in,OutputStream out)throws IOException{byte[] b=new byte[65536];int n;while((n=in.read(b))!=-1)out.write(b,0,n);}
     private static final class CountingOutputStream extends FilterOutputStream{long count;CountingOutputStream(OutputStream out){super(out);}public void write(int b)throws IOException{out.write(b);count++;}public void write(byte[]b,int o,int l)throws IOException{out.write(b,o,l);count+=l;}}
 }

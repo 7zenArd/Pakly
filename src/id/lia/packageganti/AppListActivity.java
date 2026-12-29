@@ -27,43 +27,46 @@ import java.util.Locale;
 
 public final class AppListActivity extends Activity {
     private final ArrayList<Entry> all=new ArrayList<>(),visible=new ArrayList<>();
-    private EditText search; private Switch showSystem; private TextView counter,empty,emptyTitle; private LinearLayout emptyState; private ListView list; private AppsAdapter adapter; private boolean loaded;
+    private EditText search; private Switch showSystem; private TextView counter,empty,emptyTitle; private LinearLayout emptyState; private ListView list; private AppsAdapter adapter; private boolean loaded,loadFailed;
     private final android.os.Handler ui=new android.os.Handler(android.os.Looper.getMainLooper());
     private int dp(float n){return Ui.dp(this,n);}
     private static final class Entry {final ApplicationInfo app;final String label;final boolean system,split;Entry(ApplicationInfo a,String l){app=a;label=l;system=(a.flags&ApplicationInfo.FLAG_SYSTEM)!=0&&(a.flags&ApplicationInfo.FLAG_UPDATED_SYSTEM_APP)==0;split=a.splitSourceDirs!=null&&a.splitSourceDirs.length>0;}}
     @Override public void onCreate(Bundle state){
         super.onCreate(state);getWindow().setStatusBarColor(Ui.FOREST);getWindow().setNavigationBarColor(Ui.LIGHT);
         LinearLayout root=new LinearLayout(this);root.setOrientation(LinearLayout.VERTICAL);root.setBackgroundColor(Ui.LIGHT);Ui.fitSystemWindows(this,root);setContentView(root);
-        LinearLayout header=Ui.pageHeader(this,"Pilih aplikasi","Cari aplikasi yang sudah ada di HP.",null);root.addView(header);
-        search=new EditText(this);search.setSingleLine(true);search.setTextSize(15);search.setHint("Cari nama atau package");search.setHintTextColor(0xffaaa6b6);search.setTextColor(Ui.INK);search.setPadding(dp(16),0,dp(16),0);search.setBackground(Ui.shape(this,Ui.SURFACE,Ui.LINE,14));
+        LinearLayout header=Ui.pageHeader(this,"Pilih aplikasi","Pilih aplikasi yang terpasang di perangkat ini.",null);root.addView(header);
+        search=new EditText(this);search.setSingleLine(true);search.setTextSize(15);search.setHint("Cari nama aplikasi atau package");search.setHintTextColor(0xffaaa6b6);search.setTextColor(Ui.INK);search.setPadding(dp(16),0,dp(16),0);search.setBackground(Ui.shape(this,Ui.SURFACE,Ui.LINE,14));
         LinearLayout.LayoutParams searchParams=new LinearLayout.LayoutParams(-1,dp(52));searchParams.topMargin=dp(16);header.addView(search,searchParams);
         LinearLayout bar=new LinearLayout(this);bar.setGravity(Gravity.CENTER_VERTICAL);bar.setPadding(dp(20),dp(12),dp(20),dp(8));root.addView(bar);
         counter=Ui.text(this,"Memuat aplikasi...",13,Ui.MUTED,false);bar.addView(counter,new LinearLayout.LayoutParams(0,-2,1));
-        showSystem=new Switch(this);showSystem.setText("Sertakan sistem");showSystem.setChecked(true);showSystem.setTextSize(13);showSystem.setTextColor(Ui.INK);showSystem.setPadding(dp(8),dp(4),0,dp(4));bar.addView(showSystem);
+        showSystem=new Switch(this);showSystem.setText("Aplikasi sistem");showSystem.setChecked(true);showSystem.setTextSize(13);showSystem.setTextColor(Ui.INK);showSystem.setPadding(dp(8),dp(4),0,dp(4));bar.addView(showSystem);
         list=new ListView(this);list.setDivider(null);list.setCacheColorHint(Color.TRANSPARENT);list.setPadding(dp(16),0,dp(16),dp(12));list.setClipToPadding(false);root.addView(list,new LinearLayout.LayoutParams(-1,0,1));
         emptyState=new LinearLayout(this);emptyState.setOrientation(LinearLayout.VERTICAL);emptyState.setGravity(Gravity.CENTER);emptyState.setPadding(dp(28),0,dp(28),dp(48));emptyState.setVisibility(View.GONE);root.addView(emptyState,new LinearLayout.LayoutParams(-1,0,1));
         ImageView emptyIcon=new ImageView(this);emptyIcon.setImageResource(getResources().getIdentifier("empty_search","drawable",getPackageName()));emptyIcon.setContentDescription(null);emptyState.addView(emptyIcon,new LinearLayout.LayoutParams(dp(88),dp(88)));
         emptyTitle=Ui.text(this,"Aplikasi tidak ditemukan",18,Ui.INK,true);emptyTitle.setGravity(Gravity.CENTER);Ui.add(emptyState,emptyTitle,20);
-        empty=Ui.text(this,"Coba nama atau package lain.",14,Ui.MUTED,false);empty.setGravity(Gravity.CENTER);Ui.add(emptyState,empty,7);
+        empty=Ui.text(this,"Coba cari dengan nama atau package lain.",14,Ui.MUTED,false);empty.setGravity(Gravity.CENTER);Ui.add(emptyState,empty,7);
         adapter=new AppsAdapter();list.setAdapter(adapter);
         search.addTextChangedListener(new TextWatcher(){public void beforeTextChanged(CharSequence s,int a,int c,int f){}public void onTextChanged(CharSequence s,int a,int b,int c){filter();}public void afterTextChanged(Editable e){}});
         showSystem.setOnCheckedChangeListener((CompoundButton b,boolean checked)->filter());
         list.setOnItemClickListener((parent,view,position,id)->select(visible.get(position)));
         new Thread(()->{
-            PackageManager pm=getPackageManager();ArrayList<Entry> found=new ArrayList<>();
+            PackageManager pm=getPackageManager();ArrayList<Entry> found=new ArrayList<>();boolean failed=false;
             try{for(ApplicationInfo app:pm.getInstalledApplications(0)){if(app.sourceDir==null)continue;String label=app.packageName;try{label=String.valueOf(pm.getApplicationLabel(app));}catch(Exception ignored){}found.add(new Entry(app,label));}}
-            catch(Exception ignored){}
+            catch(Exception ignored){failed=true;}
+            final boolean error=failed;
             Collator collator=Collator.getInstance();Collections.sort(found,(a,b)->collator.compare(a.label,b.label));
-            ui.post(()->{if(isFinishing()||isDestroyed())return;all.clear();all.addAll(found);loaded=true;filter();});
+            ui.post(()->{if(isFinishing()||isDestroyed())return;all.clear();all.addAll(found);loadFailed=error;loaded=true;filter();});
         }).start();
     }
     private void filter(){
         String q=search.getText().toString().trim().toLowerCase(Locale.ROOT);visible.clear();
         for(Entry e:all)if((showSystem.isChecked()||!e.system)&&(q.isEmpty()||e.label.toLowerCase(Locale.ROOT).contains(q)||e.app.packageName.toLowerCase(Locale.ROOT).contains(q)))visible.add(e);
-        adapter.notifyDataSetChanged();if(!loaded){counter.setText("Memuat aplikasi...");list.setVisibility(View.VISIBLE);emptyState.setVisibility(View.GONE);return;}counter.setText(visible.size()+" aplikasi");boolean no=visible.isEmpty();list.setVisibility(no?View.GONE:View.VISIBLE);emptyState.setVisibility(no?View.VISIBLE:View.GONE);emptyTitle.setText(q.isEmpty()?"Belum ada aplikasi":"Aplikasi tidak ditemukan");empty.setText(q.isEmpty()?"Aktifkan pilihan sistem untuk melihat lebih banyak aplikasi.":"Coba nama atau package lain.");
+        adapter.notifyDataSetChanged();if(!loaded){counter.setText("Memuat aplikasi...");list.setVisibility(View.VISIBLE);emptyState.setVisibility(View.GONE);return;}
+        if(loadFailed){counter.setText("Daftar tidak tersedia");list.setVisibility(View.GONE);emptyState.setVisibility(View.VISIBLE);emptyTitle.setText("Tidak dapat memuat aplikasi");empty.setText("Tutup halaman ini, lalu coba lagi.");return;}
+        counter.setText(visible.size()+" aplikasi");boolean no=visible.isEmpty();list.setVisibility(no?View.GONE:View.VISIBLE);emptyState.setVisibility(no?View.VISIBLE:View.GONE);emptyTitle.setText(q.isEmpty()?"Belum ada aplikasi":"Aplikasi tidak ditemukan");empty.setText(q.isEmpty()?(showSystem.isChecked()?"Tidak ada aplikasi yang dapat ditampilkan.":"Aktifkan Aplikasi sistem untuk menampilkan aplikasi sistem."):"Coba cari dengan nama atau package lain.");
     }
     private void select(Entry e){
-        if(e.split){new AlertDialog.Builder(this).setTitle("Aplikasi terdiri dari beberapa APK").setMessage("Aplikasi ini memakai split APK. Versi Pakly saat ini hanya mendukung aplikasi yang terdiri dari satu APK, jadi belum bisa memprosesnya.").setPositiveButton("Mengerti",null).show();return;}
+        if(e.split){new AlertDialog.Builder(this).setTitle("Aplikasi terdiri dari beberapa APK").setMessage("Aplikasi ini menggunakan split APK. Pakly hanya mendukung aplikasi yang terdiri dari satu APK.").setPositiveButton("Tutup",null).show();return;}
         Intent data=new Intent();data.putExtra("apk_path",e.app.sourceDir);data.putExtra("app_name",e.label);data.putExtra("package_name",e.app.packageName);setResult(RESULT_OK,data);finish();
     }
     private final class AppsAdapter extends BaseAdapter{
