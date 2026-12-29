@@ -1,0 +1,7 @@
+build/
+test-fixture/build/
+*.apk
+*.apks
+*.idsig
+*.keystore
+*.jks
