@@ -50,7 +50,7 @@ public final class MainActivity extends Activity {
         ScrollView scroll=new ScrollView(this);scroll.setFillViewport(true);scroll.setBackgroundColor(Ui.LIGHT);setContentView(scroll);
         LinearLayout root=new LinearLayout(this);root.setOrientation(LinearLayout.VERTICAL);scroll.addView(root);
         LinearLayout header=new LinearLayout(this);header.setOrientation(LinearLayout.VERTICAL);header.setPadding(dp(22),dp(26),dp(22),dp(25));header.setBackgroundColor(Ui.FOREST);root.addView(header);
-        TextView title=Ui.text(this,"Ganti Package",28,Ui.WHITE,true);header.addView(title);
+        TextView title=Ui.text(this,"Pakly",28,Ui.WHITE,true);header.addView(title);
         TextView sub=Ui.text(this,"Ubah ID aplikasi langsung dari HP.",15,0xffb5b1c1,false);Ui.add(header,sub,6);
         LinearLayout body=new LinearLayout(this);body.setOrientation(LinearLayout.VERTICAL);body.setPadding(dp(20),dp(24),dp(20),dp(30));root.addView(body);
         body.addView(Ui.text(this,"Sumber aplikasi",18,Ui.INK,true));
@@ -74,7 +74,7 @@ public final class MainActivity extends Activity {
         save=Ui.button(this,"Simpan APK",false);actions.addView(save,new LinearLayout.LayoutParams(0,dp(52),1));save.setEnabled(false);
         install=Ui.button(this,"Instal APK",false);LinearLayout.LayoutParams ip=new LinearLayout.LayoutParams(0,dp(52),1);ip.leftMargin=dp(9);actions.addView(install,ip);install.setEnabled(false);
         TextView note=Ui.text(this,"Hasil memakai tanda tangan baru dan menjadi aplikasi terpisah. Sebagian aplikasi mungkin tidak berjalan setelah diubah.",13,Ui.MUTED,false);Ui.add(body,note,22);
-        TextView keyNote=Ui.text(this,"Kunci hasil tersimpan di HP ini. Jika Ganti Package dihapus, hasil lama mungkin tidak bisa diperbarui.",13,Ui.MUTED,false);Ui.add(body,keyNote,10);
+        TextView keyNote=Ui.text(this,"Kunci hasil tersimpan di HP ini. Jika Pakly dihapus, hasil lama mungkin tidak bisa diperbarui.",13,Ui.MUTED,false);Ui.add(body,keyNote,10);
         packageInput.addTextChangedListener(new TextWatcher(){public void beforeTextChanged(CharSequence s,int start,int count,int after){} public void onTextChanged(CharSequence s,int start,int before,int count){if(completedPackage!=null&&!completedPackage.contentEquals(s)){completedPackage=null;save.setEnabled(false);install.setEnabled(false);status.setText("Package diubah. Bangun ulang APK sebelum menyimpan atau memasang.");}} public void afterTextChanged(Editable e){}});
         pickInstalled.setOnClickListener(v->startActivityForResult(new Intent(this,AppListActivity.class),PICK_INSTALLED));
         pick.setOnClickListener(v->{Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);i.addCategory(Intent.CATEGORY_OPENABLE);i.setType("*/*");startActivityForResult(i,PICK);});

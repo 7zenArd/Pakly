@@ -66,7 +66,7 @@ public final class AppListActivity extends Activity {
         adapter.notifyDataSetChanged();if(!loaded){counter.setText("Memuat aplikasi...");list.setVisibility(View.VISIBLE);emptyState.setVisibility(View.GONE);return;}counter.setText(visible.size()+" aplikasi");boolean no=visible.isEmpty();list.setVisibility(no?View.GONE:View.VISIBLE);emptyState.setVisibility(no?View.VISIBLE:View.GONE);emptyTitle.setText(q.isEmpty()?"Belum ada aplikasi":"Aplikasi tidak ditemukan");empty.setText(q.isEmpty()?"Aktifkan pilihan sistem untuk melihat lebih banyak aplikasi.":"Coba nama atau package lain.");
     }
     private void select(Entry e){
-        if(e.split){new AlertDialog.Builder(this).setTitle("Aplikasi terdiri dari beberapa APK").setMessage("Aplikasi ini memakai split APK. Versi Ganti Package saat ini hanya mendukung aplikasi yang terdiri dari satu APK, jadi belum bisa memprosesnya.").setPositiveButton("Mengerti",null).show();return;}
+        if(e.split){new AlertDialog.Builder(this).setTitle("Aplikasi terdiri dari beberapa APK").setMessage("Aplikasi ini memakai split APK. Versi Pakly saat ini hanya mendukung aplikasi yang terdiri dari satu APK, jadi belum bisa memprosesnya.").setPositiveButton("Mengerti",null).show();return;}
         Intent data=new Intent();data.putExtra("apk_path",e.app.sourceDir);data.putExtra("app_name",e.label);data.putExtra("package_name",e.app.packageName);setResult(RESULT_OK,data);finish();
     }
     private final class AppsAdapter extends BaseAdapter{

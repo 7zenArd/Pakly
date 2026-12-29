@@ -29,11 +29,11 @@ try { & "$JavaHome\bin\jar.exe" uf "$Work\unsigned.apk" classes.dex; if ($LASTEX
 finally { Pop-Location }
 $Store = "$Root\local-signing.keystore"
 if (!(Test-Path -LiteralPath $Store)) {
-    & "$JavaHome\bin\keytool.exe" -genkeypair -keystore $Store -storepass packageganti -keypass packageganti -alias packageganti -keyalg RSA -keysize 2048 -validity 3650 -dname 'CN=Package Ganti, OU=Local, O=Local, C=ID'
+    & "$JavaHome\bin\keytool.exe" -genkeypair -keystore $Store -storepass packageganti -keypass packageganti -alias packageganti -keyalg RSA -keysize 2048 -validity 3650 -dname 'CN=Pakly, OU=Local, O=Local, C=ID'
     if ($LASTEXITCODE) { throw 'keytool failed' }
 }
-& "$BuildTools\apksigner.bat" sign --ks $Store --ks-key-alias packageganti --ks-pass pass:packageganti --key-pass pass:packageganti --out "$Root\PackageGanti.apk" "$Work\unsigned.apk"
+& "$BuildTools\apksigner.bat" sign --ks $Store --ks-key-alias packageganti --ks-pass pass:packageganti --key-pass pass:packageganti --out "$Root\Pakly.apk" "$Work\unsigned.apk"
 if ($LASTEXITCODE) { throw 'Signing app failed' }
-& "$BuildTools\apksigner.bat" verify --verbose "$Root\PackageGanti.apk"
+& "$BuildTools\apksigner.bat" verify --verbose "$Root\Pakly.apk"
 if ($LASTEXITCODE) { throw 'Verify app failed' }
-Write-Host "Built $Root\PackageGanti.apk"
+Write-Host "Built $Root\Pakly.apk"

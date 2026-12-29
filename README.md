@@ -1,4 +1,4 @@
-# Ganti Package
+# Pakly
 
 Aplikasi Android untuk mengganti application ID pada APK tunggal, menandatangani ulang, menyimpan, dan membuka pemasang Android. Pemrosesan dilakukan pada perangkat dan aplikasi tidak meminta izin internet.
 
@@ -15,8 +15,10 @@ Daftar aplikasi memerlukan izin untuk melihat daftar aplikasi terpasang. Data da
 - Versi ini mendukung APK tunggal, bukan APKM, XAPK, APKS, atau aplikasi yang membutuhkan split APK. APK dengan sharedUserId juga ditolak.
 - Aplikasi hanya mengubah atribut tertentu di manifest. Kode DEX, resource, URL, konfigurasi server, dan pemeriksaan identitas aplikasi tidak ditulis ulang. Beberapa APK akan gagal dibangun, dipasang, atau berjalan; login, penyedia konten, notifikasi, dan integrasi lain juga dapat gagal.
 - Hasil memakai tanda tangan berbeda dan dianggap aplikasi baru. Data asli tidak otomatis berpindah. Hasil tidak bisa memperbarui aplikasi asli yang ditandatangani dengan kunci lain.
-- Kunci tanda tangan hasil dibuat dan disimpan dalam Android Keystore. Menghapus Ganti Package atau mereset perangkat dapat menghapus kunci tersebut, sehingga APK hasil berikutnya tidak bisa memperbarui hasil lama. Simpan file APK hasil di tempat pilihan sebelum aplikasi ditutup.
+- Kunci tanda tangan hasil dibuat dan disimpan dalam Android Keystore. Menghapus Pakly atau mereset perangkat dapat menghapus kunci tersebut, sehingga APK hasil berikutnya tidak bisa memperbarui hasil lama. Simpan file APK hasil di tempat pilihan sebelum aplikasi ditutup.
 - Jangan menghapus aplikasi asli atau datanya sebelum hasil diuji. Gunakan hanya pada aplikasi yang boleh dimodifikasi.
+
+Identitas Android internal tetap `id.lia.packageganti` agar pembaruan Pakly kompatibel dengan versi sebelumnya yang ditandatangani dengan kunci yang sama.
 
 ## Build lokal
 
