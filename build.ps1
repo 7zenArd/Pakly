@@ -13,7 +13,7 @@ try { & "$JavaHome\bin\jar.exe" xf "$BuildTools\lib\apksigner.jar" com/android/a
 finally { Pop-Location }
 & "$JavaHome\bin\jar.exe" cf "$Work\apksig.jar" -C "$Work\apksig" com/android/apksig
 if ($LASTEXITCODE) { throw 'Create apksig jar failed' }
-$Sources = @("$Root\src\id\lia\packageganti\MainActivity.java", "$Root\src\id\lia\packageganti\ManifestEditor.java", "$Root\src\id\lia\packageganti\ApkProvider.java", "$Root\src\id\lia\packageganti\AppListActivity.java", "$Root\src\id\lia\packageganti\Ui.java")
+$Sources = @("$Root\src\id\lia\packageganti\MainActivity.java", "$Root\src\id\lia\packageganti\ManifestEditor.java", "$Root\src\id\lia\packageganti\ApkProvider.java", "$Root\src\id\lia\packageganti\AppListActivity.java", "$Root\src\id\lia\packageganti\Ui.java", "$Root\src\id\lia\packageganti\HistoryActivity.java", "$Root\src\id\lia\packageganti\HistoryStore.java")
 & "$JavaHome\bin\javac.exe" --release 8 -encoding UTF-8 -cp "$AndroidJar;$Work\apksig.jar" -d "$Work\classes" $Sources
 if ($LASTEXITCODE) { throw 'javac failed' }
 & "$JavaHome\bin\jar.exe" cf "$Work\app.jar" -C "$Work\classes" .
