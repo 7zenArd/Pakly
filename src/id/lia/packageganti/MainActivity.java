@@ -54,7 +54,7 @@ public final class MainActivity extends Activity {
         super.onCreate(state);
         getWindow().setStatusBarColor(Ui.FOREST);getWindow().setNavigationBarColor(Ui.LIGHT);
         source=new File(getCacheDir(),"source.apk");output=new File(getCacheDir(),"output.apk");
-        scroll=new ScrollView(this);scroll.setFillViewport(true);scroll.setBackgroundColor(Ui.LIGHT);FrameLayout screen=new FrameLayout(this);screen.addView(scroll);setContentView(screen);
+        scroll=new ScrollView(this);scroll.setFillViewport(true);scroll.setBackgroundColor(Ui.LIGHT);FrameLayout screen=new FrameLayout(this);screen.addView(scroll);Ui.fitSystemWindows(this,screen);setContentView(screen);
         LinearLayout root=new LinearLayout(this);root.setOrientation(LinearLayout.VERTICAL);scroll.addView(root);
         LinearLayout header=new LinearLayout(this);header.setOrientation(LinearLayout.VERTICAL);header.setPadding(dp(22),dp(26),dp(22),dp(25));header.setBackgroundColor(Ui.FOREST);root.addView(header);
         LinearLayout top=new LinearLayout(this);top.setGravity(Gravity.CENTER_VERTICAL);header.addView(top);

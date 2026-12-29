@@ -33,7 +33,7 @@ public final class AppListActivity extends Activity {
     private static final class Entry {final ApplicationInfo app;final String label;final boolean system,split;Entry(ApplicationInfo a,String l){app=a;label=l;system=(a.flags&ApplicationInfo.FLAG_SYSTEM)!=0&&(a.flags&ApplicationInfo.FLAG_UPDATED_SYSTEM_APP)==0;split=a.splitSourceDirs!=null&&a.splitSourceDirs.length>0;}}
     @Override public void onCreate(Bundle state){
         super.onCreate(state);getWindow().setStatusBarColor(Ui.FOREST);getWindow().setNavigationBarColor(Ui.LIGHT);
-        LinearLayout root=new LinearLayout(this);root.setOrientation(LinearLayout.VERTICAL);root.setBackgroundColor(Ui.LIGHT);setContentView(root);
+        LinearLayout root=new LinearLayout(this);root.setOrientation(LinearLayout.VERTICAL);root.setBackgroundColor(Ui.LIGHT);Ui.fitSystemWindows(this,root);setContentView(root);
         LinearLayout header=new LinearLayout(this);header.setOrientation(LinearLayout.VERTICAL);header.setPadding(dp(22),dp(18),dp(22),dp(20));header.setBackgroundColor(Ui.FOREST);root.addView(header);
         TextView back=Ui.text(this,"Kembali",14,0xffd7cafa,true);back.setMinHeight(dp(42));back.setGravity(Gravity.CENTER_VERTICAL);back.setOnClickListener(v->finish());header.addView(back);
         TextView title=Ui.text(this,"Pilih aplikasi",26,Color.WHITE,true);Ui.add(header,title,2);

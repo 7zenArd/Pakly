@@ -1,6 +1,10 @@
 package id.lia.packageganti;
 
 import android.content.Context;
+import android.app.Activity;
+import android.os.Build;
+import android.graphics.Insets;
+import android.view.WindowInsets;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.Typeface;
@@ -33,6 +37,18 @@ final class Ui {
         states.addState(new int[]{},shape(c,primary?GREEN:SURFACE,primary?0:LINE,14));
         b.setBackground(new RippleDrawable(ColorStateList.valueOf(primary?0x3320192e:0x33c6b8f7),states,null));
         return b;
+    }
+    /** Use window-provided safe areas so bars, cutouts, and the keyboard never cover content. */
+    static void fitSystemWindows(Activity activity,View root){
+        if(Build.VERSION.SDK_INT<30)return; // Older Android handles decor fitting by default.
+        activity.getWindow().setDecorFitsSystemWindows(false);
+        root.setOnApplyWindowInsetsListener((view,windowInsets)->{
+            Insets bars=windowInsets.getInsets(WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout());
+            Insets keyboard=windowInsets.getInsets(WindowInsets.Type.ime());
+            view.setPadding(bars.left,bars.top,bars.right,Math.max(bars.bottom,keyboard.bottom));
+            return windowInsets;
+        });
+        root.requestApplyInsets();
     }
     static void add(LinearLayout parent,View v,int top){LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,-2);p.topMargin=dp(parent.getContext(),top);parent.addView(v,p);}
 }

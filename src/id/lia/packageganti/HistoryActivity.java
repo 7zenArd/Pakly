@@ -19,7 +19,7 @@ public final class HistoryActivity extends Activity {
     private int dp(float n){return Ui.dp(this,n);}
     @Override public void onCreate(Bundle state){
         super.onCreate(state);getWindow().setStatusBarColor(Ui.LIGHT);getWindow().setNavigationBarColor(Ui.LIGHT);
-        LinearLayout root=new LinearLayout(this);root.setOrientation(LinearLayout.VERTICAL);root.setBackgroundColor(Ui.LIGHT);setContentView(root);
+        LinearLayout root=new LinearLayout(this);root.setOrientation(LinearLayout.VERTICAL);root.setBackgroundColor(Ui.LIGHT);Ui.fitSystemWindows(this,root);setContentView(root);
         LinearLayout header=new LinearLayout(this);header.setOrientation(LinearLayout.VERTICAL);header.setPadding(dp(20),dp(15),dp(20),dp(12));root.addView(header);
         TextView back=Ui.text(this,"‹  Kembali",15,Ui.GREEN,true);back.setMinHeight(dp(44));back.setGravity(Gravity.CENTER_VERTICAL);back.setOnClickListener(v->finish());header.addView(back);
         LinearLayout titleRow=new LinearLayout(this);titleRow.setGravity(Gravity.CENTER_VERTICAL);Ui.add(header,titleRow,8);
