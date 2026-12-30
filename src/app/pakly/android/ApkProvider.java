@@ -1,4 +1,4 @@
-package id.lia.packageganti;
+package app.pakly.android;
 
 import android.content.ContentProvider;
 import android.content.ContentValues;

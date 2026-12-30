@@ -1,4 +1,4 @@
-package id.lia.packageganti;
+package app.pakly.android;
 
 import java.io.ByteArrayOutputStream;
 import java.nio.charset.StandardCharsets;

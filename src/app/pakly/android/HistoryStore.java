@@ -1,4 +1,4 @@
-package id.lia.packageganti;
+package app.pakly.android;
 
 import android.content.Context;
 import org.json.JSONArray;

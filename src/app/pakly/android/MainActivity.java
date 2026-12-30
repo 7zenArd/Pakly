@@ -1,4 +1,4 @@
-package id.lia.packageganti;
+package app.pakly.android;
 
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -100,7 +100,7 @@ public final class MainActivity extends Activity {
         build.setOnClickListener(v->startBuild());
         save.setOnClickListener(v->{Intent i=new Intent(Intent.ACTION_CREATE_DOCUMENT);i.addCategory(Intent.CATEGORY_OPENABLE);i.setType("application/vnd.android.package-archive");i.putExtra(Intent.EXTRA_TITLE,"hasil-"+packageInput.getText().toString()+".apk");startActivityForResult(i,SAVE);});
         install.setOnClickListener(v->installResult());
-        if(state==null)showIntro(screen);
+        if(state==null){showIntro(screen);showPreviousVersionNotice(screen);}
     }
     @Override protected void onActivityResult(int request,int result,Intent intent){
         super.onActivityResult(request,result,intent);if(result!=RESULT_OK||intent==null)return;
@@ -189,7 +189,7 @@ public final class MainActivity extends Activity {
         if(!getPackageManager().canRequestPackageInstalls()){
             new AlertDialog.Builder(this).setMessage("Izinkan Pakly memasang aplikasi di pengaturan Android. Setelah itu, kembali dan pilih Instal.").setNegativeButton("Batal",null).setPositiveButton("Buka pengaturan",(d,w)->startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,Uri.parse("package:"+getPackageName())))).show();return;
         }
-        Intent i=new Intent(Intent.ACTION_VIEW);i.setDataAndType(Uri.parse("content://id.lia.packageganti.apk/output.apk"),"application/vnd.android.package-archive");i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);try{startActivity(i);}catch(Exception e){status.setText("Tidak dapat membuka pemasang Android. "+safe(e,"Coba lagi atau gunakan APK yang telah disimpan."));}
+        Intent i=new Intent(Intent.ACTION_VIEW);i.setDataAndType(Uri.parse("content://"+getPackageName()+".apk/output.apk"),"application/vnd.android.package-archive");i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);try{startActivity(i);}catch(Exception e){status.setText("Tidak dapat membuka pemasang Android. "+safe(e,"Coba lagi atau gunakan APK yang telah disimpan."));}
     }
     private static long le(byte[] b,int p,int n){long v=0;for(int i=0;i<n;i++)v|=((long)b[p+i]&255)<<(8*i);return v;}
     private static void checkNativeAlignment(File apk)throws IOException{
@@ -213,6 +213,16 @@ public final class MainActivity extends Activity {
     }
     private void stage(String message){ui.post(()->status.setText(message));}
     private void setBusy(boolean busy,String message){pick.setEnabled(!busy);pickInstalled.setEnabled(!busy);build.setEnabled(!busy&&originalPackage!=null);packageInput.setEnabled(!busy);status.setVisibility(View.VISIBLE);status.setText(message);progress.setVisibility(busy?View.VISIBLE:View.GONE);}
+    private void showPreviousVersionNotice(View screen){
+        if(getPreferences(MODE_PRIVATE).getBoolean("previous_version_notice_seen",false))return;
+        try{getPackageManager().getPackageInfo("id.lia.packageganti",0);}catch(Exception e){return;}
+        screen.postDelayed(()->{
+            if(isFinishing()||isDestroyed())return;
+            new AlertDialog.Builder(this).setTitle("Pakly menggunakan package baru")
+                .setMessage("Versi sebelumnya tetap terpasang. Riwayat dan kunci penandatangan APK hasil tidak berpindah otomatis. Pertahankan versi sebelumnya jika masih perlu memperbarui APK yang dibuat di sana.")
+                .setPositiveButton("Mengerti",(dialog,which)->getPreferences(MODE_PRIVATE).edit().putBoolean("previous_version_notice_seen",true).apply()).show();
+        },1200);
+    }
     private void showIntro(FrameLayout screen){
         if(!ValueAnimator.areAnimatorsEnabled())return;
         LinearLayout intro=new LinearLayout(this);intro.setOrientation(LinearLayout.VERTICAL);intro.setGravity(Gravity.CENTER);intro.setBackgroundColor(Ui.LIGHT);intro.setClickable(true);screen.addView(intro,new FrameLayout.LayoutParams(-1,-1));

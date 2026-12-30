@@ -19,7 +19,7 @@ Daftar aplikasi memerlukan izin untuk melihat daftar aplikasi terpasang. Data da
 - Kunci tanda tangan hasil dibuat dan disimpan dalam Android Keystore. Menghapus Pakly atau mereset perangkat dapat menghapus kunci tersebut, sehingga APK hasil berikutnya tidak bisa memperbarui hasil lama. Simpan file APK hasil di lokasi pilihan sebelum cache dibersihkan atau sumber lain dipilih.
 - Jangan menghapus aplikasi asli atau datanya sebelum hasil diuji. Gunakan hanya pada aplikasi yang boleh dimodifikasi.
 
-Identitas Android internal tetap `id.lia.packageganti` agar pembaruan Pakly kompatibel dengan versi sebelumnya yang ditandatangani dengan kunci yang sama.
+Mulai versi 2.0.0, package Pakly adalah `app.pakly.android`. Android memasangnya sebagai aplikasi terpisah dari versi lama (`id.lia.packageganti`): riwayat dan kunci penandatangan APK hasil tidak berpindah otomatis. Simpan versi lama dan kuncinya jika masih perlu memperbarui APK yang dibuat oleh versi lama.
 
 ## Build lokal
 
